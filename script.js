@@ -283,6 +283,7 @@ const navSections = [...navigation.querySelectorAll('a')].map(link => ({
 }));
 const gradeMotion = matchMedia('(min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)');
 const heroMotion = gradeMotion;
+const compactLayout = matchMedia('(max-width: 550px)');
 const progress = value => Math.min(1, Math.max(0, value));
 
 let pendingFrame = 0;
@@ -320,8 +321,11 @@ function updatePageMotion() {
   }
 
   const contactIsInView = contactTop < innerHeight * 0.8;
-  const compactLayout = window.matchMedia('(max-width: 550px)').matches;
-  const showBooking = compactLayout ? heroBounds.bottom < headerHeight : heroBounds.bottom < innerHeight * 0.55 && !photosInView;
+  if (compactLayout.matches && motionAllowed.matches && heroBounds.bottom > headerHeight) {
+    const drift = progress((headerHeight - heroBounds.top) / 220);
+    hero.style.setProperty('--mobile-stage-drift', drift);
+  }
+  const showBooking = compactLayout.matches ? heroBounds.bottom < headerHeight : heroBounds.bottom < innerHeight * 0.55 && !photosInView;
   floatingContact.classList.toggle('is-visible', showBooking && !contactIsInView);
   topAction.classList.toggle('is-current', contactIsInView);
 
@@ -408,7 +412,8 @@ function stopOpening() {
 
 function playOpening(timestamp) {
   openingStart ??= timestamp;
-  const time = Math.min((timestamp - openingStart) / 1000, OPENING_DURATION);
+  const playbackRate = compactLayout.matches ? 1.6 : 1;
+  const time = Math.min((timestamp - openingStart) / 1000 * playbackRate, OPENING_DURATION);
   renderOpening(time);
   if (time < OPENING_DURATION) {
     openingRequest = requestAnimationFrame(playOpening);
