@@ -320,7 +320,9 @@ function updatePageMotion() {
   }
 
   const contactIsInView = contactTop < innerHeight * 0.8;
-  floatingContact.classList.toggle('is-visible', heroBounds.bottom < innerHeight * 0.55 && !contactIsInView && !photosInView);
+  const compactLayout = window.matchMedia('(max-width: 550px)').matches;
+  const showBooking = compactLayout ? heroBounds.bottom < headerHeight : heroBounds.bottom < innerHeight * 0.55 && !photosInView;
+  floatingContact.classList.toggle('is-visible', showBooking && !contactIsInView);
   topAction.classList.toggle('is-current', contactIsInView);
 
   const nextNav = contactTop <= headerHeight + 36 ? null : current?.link;
