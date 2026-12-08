@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://drumfish.cn/sitemap.xml
+Sitemap: https://www.drumfish.cn/sitemap.xml
