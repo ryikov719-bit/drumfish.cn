@@ -318,7 +318,7 @@ address{font-style:normal}
   .hero-summary{position:static;grid-row:1;justify-self:start;transform:none;letter-spacing:.01em;white-space:normal}
   .hero-copy{grid-row:2;grid-template-columns:1fr;gap:8px;padding:0;border:0}
   .hero h1{font-size:clamp(1.8rem,11.2vw,3.45rem);line-height:1.1}
-  .hero-description{margin:0 0 8px;font-size:.92rem;line-height:1.5}
+  .hero-description{display:none}
   .hero-details .pill{min-height:44px}
   .hero-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
   .hero-story-link{margin:0;min-height:44px}
